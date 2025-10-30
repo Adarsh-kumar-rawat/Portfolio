@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio - Adarsh Kumar Rawat</title>
-  <style>
+    <style>
     * {
       margin: 0;
       padding: 0;
@@ -331,34 +331,92 @@
       background: #0056b3;
     }
 
+    /* ACHIEVEMENTS SECTION - moved CSS here (outside media query) */
+    #achievements {
+      background: #fff;
+      color: #000;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    #achievements h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cert-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 2rem 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .cert-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+
+    .cert-card h2 {
+      font-size: 1.2rem;
+      color: #111;
+      margin-bottom: 1rem;
+    }
+
+    .cert-card a {
+      text-decoration: none;
+      color: #fff;
+      background: #007bff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+    }
+
+    .cert-card a:hover {
+      background: #0056b3;
+    }
+    section {
+    scroll-margin-top: 80px; 
+}
     /* RESPONSIVE */
     @media (max-width: 768px) {
       nav ul {
         gap: 1rem;
       }
-
       .about-content {
         flex-direction: column;
         text-align: center;
       }
-
       .profile-image {
         width: 200px;
         height: 200px;
       }
-
       .about-text h1 {
         font-size: 2rem;
       }
-
       .projects-grid {
         grid-template-columns: 1fr;
       }
-
       .project-info {
         text-align: center;
       }
-
       .project-links {
         justify-content: center;
       }
@@ -372,6 +430,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#problem-solving">Platforms</a></li>
+      <li><a href="#achievements">Achievements</a></li>
     </ul>
   </nav>
 
@@ -381,7 +440,7 @@
       <img src="pfp.png" class="profile-image" alt="Profile Picture" />
       <div class="about-text">
         <h1>Hey, I'm Adarsh Kumar Rawat</h1>
-        <p class="subtitle">| AI Passionate | Creative Problem Solver | Software Developer |</p>
+        <p class="subtitle">AI Passionate | Creative Problem Solver | Software Developer |</p>
         <p>I'm passionate about creating innovative solutions and building amazing digital experiences. With expertise in modern web technologies and a keen eye for design, I transform ideas into reality through clean, efficient code.</p>
         <p>Whether it's building responsive web applications, developing robust backend systems, or creating intuitive user interfaces, I approach every project with dedication and creativity. Let's collaborate and bring your vision to life!</p>
       </div>
@@ -527,6 +586,49 @@
       </div>
     </div>
   </section>
+    <!-- ACHIEVEMENTS & CERTIFICATIONS SECTION -->
+  <section id="achievements">
+    <h1>Achievements & Certifications</h1>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle" class="cert-logo" />
+        <h2>Oracle OCI AI Foundation Associate</h2>
+        <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=7FF2C982672D67E5721229480407DDC3882CC1AEC9BAC5F571CD56AF9395BA88" target="_blank">View Certificate</a>
+      </div>
+
+      <div class="cert-card">
+        <img src="harvard.png" alt="Harvard" class="cert-logo" />
+        <h2>Harvard University – CS50’s Introduction to Python</h2>
+        <a href="https://certificates.cs50.io/720e65c0-25a5-45cb-98d6-e54636cb8a13.png?size=letter" target="_blank">View Certificate</a>
+      </div>
+
+      <div class="cert-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="cert-logo" />
+        <h2>IBM Cloud Computing Fundamentals</h2>
+        <a href="https://www.credly.com/badges/d200e991-0e7a-428c-8b97-99773d73ab56/linked_in_profile" target="_blank">View Certificate</a>
+      </div>
+
+      <div class="cert-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="cert-logo" />
+        <h2>IBM Cybersecurity Fundamentals</h2>
+        <a href="https://www.credly.com/badges/d3a64d1d-4cdb-490f-8c1d-4a8fe1e5676c/linked_in_profile" target="_blank">View Certificate</a>
+      </div>
+
+      <div class="cert-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" class="cert-logo" />
+        <h2>IBM Web Development Fundamentals</h2>
+        <a href="https://www.credly.com/badges/6360c6d0-e5c5-4707-99a7-401187320b5d/linked_in_profile" target="_blank">View Certificate</a>
+      </div>
+
+      <div class="cert-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/HackerRank_logo.png" alt="HackerRank" class="cert-logo" />
+        <h2>HackerRank Certificate    
+            SQL (Advanced)</h2>
+        <a href="https://www.hackerrank.com/certificates/iframe/d4225c21f80b" target="_blank">View Certificate</a>
+      </div>
+    </div>
+  </section>
+  
 </body>
 </html>
 
