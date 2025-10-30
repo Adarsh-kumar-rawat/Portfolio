@@ -1,120 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Adarsh Kumar Rawat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
-            background: #fff;
-        }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #222;
+    }
 
-        section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4rem 2rem;
-        }
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0;
+      z-index: 10;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            background: white;
-            padding: 4rem 3rem;
-        }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
 
-        .about-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4rem;
-            flex-wrap: wrap;
-        }
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
 
-        .profile-image {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #d9dfde;
-            flex-shrink: 0;
-        }
+    nav a:hover {
+      color: #667eea;
+    }
 
-        .about-text {
-            flex: 1;
-            min-width: 300px;
-        }
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 5rem 2rem 2rem;
+    }
 
-        .about-text h1 {
-            font-size: 2.5rem;
-            color: #667eea;
-            margin-bottom: 0.5rem;
-        }
+    /* ABOUT SECTION */
+    .about-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1200px;
+    }
 
-        .about-text .subtitle {
-            font-size: 1.3rem;
-            color: #666;
-            margin-bottom: 1.5rem;
-        }
+    .profile-image {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #d9dfde;
+      flex-shrink: 0;
+    }
 
-        .about-text p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #555;
-            margin-bottom: 1rem;
-        }
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
 
-        @media (max-width: 768px) {
-            .about-content {
-                flex-direction: column;
-                text-align: center;
-            }
+    .about-text h1 {
+      font-size: 2.5rem;
+      color: #000;
+      margin-bottom: 0.5rem;
+    }
 
-            .profile-image {
-                width: 200px;
-                height: 200px;
-            }
+    .about-text .subtitle {
+      font-size: 1.3rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
 
-            .about-text h1 {
-                font-size: 2rem;
-            }
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 1rem;
+    }
 
-            .container {
-                padding: 3rem 2rem;
-            }
-        }
-    </style>
+    /* SKILLS SECTION */
+    #skills {
+      background: #f8f9fa;
+      color: #000;
+      text-align: center;
+      padding-top: 2rem;
+    }
+
+    #skills h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    .skill-category {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-category h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #000;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .skills-list img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .skills-list img:hover {
+      transform: scale(1.1);
+    }
+
+    .soft-skills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.1rem;
+      color: #444;
+    }
+
+    .soft-skills li {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .soft-skills img {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* PROJECTS SECTION */
+    #projects {
+      background: #fff;
+      color: #000;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    #projects h1 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8f9fa;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #ddd;
+    }
+
+    .project-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .project-info h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: #000;
+    }
+
+    .project-info p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #555;
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;  
+    }
+
+    .project-links a {
+      text-decoration: none;
+      color: #fff;
+      background: #007bff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: background 0.3s ease;
+    }
+
+    .project-links a:hover {
+      background: #0056b3;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-image {
+        width: 200px;
+        height: 200px;
+      }
+
+      .about-text h1 {
+        font-size: 2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-info {
+        text-align: center;
+      }
+
+      .project-links {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 <body>
-    <section id="about">
-        <div class="container">
-            <div class="about-content">
-                <img src="pfp.png" class="profile-image">
-                <div class="about-text">
-                    <h1>Hey, I'm Adarsh Kumar Rawat</h1>
-                    <p class="subtitle">| AI Passionate | Creative Problem Solver | Software Developer |</p>
-                    <p>
-                        I'm passionate about creating innovative solutions and building amazing digital experiences. 
-                        With expertise in modern web technologies and a keen eye for design, I transform ideas into 
-                        reality through clean, efficient code.
-                    </p>
-                    <p>
-                        Whether it's building responsive web applications, developing robust backend systems, or 
-                        creating intuitive user interfaces, I approach every project with dedication and creativity. 
-                        Let's collaborate and bring your vision to life!
-                    </p>
-                </div>
-            </div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="about-content">
+      <img src="pfp.png" class="profile-image" alt="Profile Picture" />
+      <div class="about-text">
+        <h1>Hey, I'm Adarsh Kumar Rawat</h1>
+        <p class="subtitle">| AI Passionate | Creative Problem Solver | Software Developer |</p>
+        <p>
+          I'm passionate about creating innovative solutions and building amazing digital experiences.
+          With expertise in modern web technologies and a keen eye for design, I transform ideas into
+          reality through clean, efficient code.
+        </p>
+        <p>
+          Whether it's building responsive web applications, developing robust backend systems, or
+          creating intuitive user interfaces, I approach every project with dedication and creativity.
+          Let's collaborate and bring your vision to life!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <h1>Skills</h1>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h2>Data Structures & Algorithms</h2>
+        <div class="skills-list">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" title="Python" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" title="Java" />
         </div>
-    </section>
+      </div>
+
+      <div class="skill-category">
+        <h2>Frontend</h2>
+        <div class="skills-list">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" title="HTML" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS" />
+          <img src="https://www.svgrepo.com/show/374118/tailwind.svg" title="TailwindCSS" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React" />
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <h2>Backend</h2>
+        <div class="skills-list">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" title="Django" />
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <h2>Database</h2>
+        <div class="skills-list">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" title="PostgreSQL" />
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <h2>Libraries & Frameworks</h2>
+        <div class="skills-list">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" title="NumPy" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" title="Pandas" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" title="TensorFlow" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" title="OpenCV" />
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg" title="Matplotlib" />
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <h2>Soft Skills</h2>
+        <ul class="soft-skills">
+          <li><img src="https://cdn-icons-png.flaticon.com/512/3176/3176365.png" alt="Communication" /> Effective Communication</li>
+          <li><img src="https://cdn-icons-png.flaticon.com/512/484/484167.png" alt="Language" /> Fluent in English & Hindi</li>
+          <li><img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt="Adaptability" /> Adaptable & Quick Learner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects">
+    <h1>Projects</h1>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="Satellite.png" alt="Satellite Trajectory Analysis" class="project-image" />
+        <div class="project-info">
+          <h2>Satellite Orbit Visualization Tool</h2>
+          <p>An interactive Python tool for visualizing and simulating satellite orbits using classical orbital elements. Built with Matplotlib, NumPy, and PyAstronomy for real-time 3D rendering and data analysis.</p>
+          <div class="project-links">
+            <a href="https://adarsh-kumar-rawat.github.io/Satellite-Trajectory-Analysis-Tool-HTML/project.html">Live Demo</a>
+            <a href="https://github.com/Adarsh-kumar-rawat/Satellite-Trajectory-Analysis-Tool">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="aircraft.png" alt="Aircraft Performance Calculator" class="project-image" />
+        <div class="project-info">
+          <h2>Aircraft Performance Calculator</h2>
+          <p>A Python-based tool for analyzing and visualizing key aircraft metrics including range, endurance, and aerodynamic forces. Built using Python and Matplotlib with automatic result exports.</p>
+          <div class="project-links">
+            <a href="https://adarsh-kumar-rawat.github.io/Aircraft-project-webpage/aircraft.html">Live Demo</a>
+            <a href="https://github.com/Adarsh-kumar-rawat/AirCraft-Performance-Calculator">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="rgb.png" alt="RGB Hex Converter" class="project-image" />
+        <div class="project-info">
+          <h2>RGB ↔ HEX Converter</h2>
+          <p>A simple web app that converts colors between RGB and HEX formats in real time with live color preview and copy functionality. Built with HTML, CSS, and JavaScript.</p>
+          <div class="project-links">
+            <a href="https://adarsh-kumar-rawat.github.io/Rgb-to-hex-Calculator/hex-rgb.html">Live Demo</a>
+            <a href="https://github.com/Adarsh-kumar-rawat/Rgb-to-hex-Calculator">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="Todo.png" alt="Aesthetic To-Do List" class="project-image" />
+        <div class="project-info">
+          <h2>Aesthetic To-Do List</h2>
+          <p>A minimal and elegant task management web app with add, edit, and delete functionality. Built using HTML, CSS, and JavaScript focusing on modern design and smooth user experience.</p>
+          <div class="project-links">
+            <a href="https://adarsh-kumar-rawat.github.io/Aesthetic-ToDo-List/11-to-do.html">Live Demo</a>
+            <a href="https://github.com/Adarsh-kumar-rawat/Aesthetic-ToDo-List">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </body>
 </html>
