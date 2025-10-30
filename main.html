@@ -14,51 +14,69 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: white;
+      background: #fff;
       color: #222;
+      padding-top: 100px;
     }
 
     /* NAVBAR */
     nav {
-      width: 100%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 1rem 0;
-      z-index: 10;
-    }
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: white;
+  border-bottom: 1px solid #eee;
+  
+}
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-    }
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    nav a {
-      text-decoration: none;
-      color: #000;
-      font-weight: 600;
-      font-size: 1.1rem;
-      transition: color 0.3s ease;
-    }
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 
-    nav a:hover {
-      color: #667eea;
-    }
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
 
-    section {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 5rem 2rem 2rem;
-    }
+nav a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #667eea;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  nav ul {
+    gap: 1rem;
+  }
+}
 
     /* ABOUT SECTION */
     .about-content {
@@ -69,6 +87,7 @@
       flex-wrap: wrap;
       width: 100%;
       max-width: 1200px;
+      padding-left: 2rem;
     }
 
     .profile-image {
@@ -78,6 +97,7 @@
       object-fit: cover;
       border: 5px solid #d9dfde;
       flex-shrink: 0;
+      
     }
 
     .about-text {
@@ -110,6 +130,8 @@
       color: #000;
       text-align: center;
       padding-top: 2rem;
+      padding-bottom: 4rem;
+      padding-left: 7rem;
     }
 
     #skills h1 {
@@ -331,7 +353,7 @@
       background: #0056b3;
     }
 
-    /* ACHIEVEMENTS SECTION - moved CSS here (outside media query) */
+    /* ACHIEVEMENTS SECTION */
     #achievements {
       background: #fff;
       color: #000;
@@ -388,6 +410,66 @@
       font-size: 0.95rem;
       transition: background 0.3s ease;
     }
+    /* CONTACT SECTION */
+#contact {
+  background: #f8f9fa;
+  color: #000;
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+#contact h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-container p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.contact-links a {
+  text-decoration: none;
+  color: #007bff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.contact-links a:hover {
+  color: #0056b3;
+}
+
+.cv-button {
+  display: inline-block;
+  background: #007bff;
+  color: #fff;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.cv-button:hover {
+  background: #0056b3;
+}
+
 
     .cert-card a:hover {
       background: #0056b3;
@@ -425,12 +507,17 @@
 </head>
 <body>
   <nav>
+    <div class="nav-container">
+    <div class="logo">💼 MyPortfolio ✨</div>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#problem-solving">Platforms</a></li>
       <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+
     </ul>
   </nav>
 
@@ -628,7 +715,22 @@
       </div>
     </div>
   </section>
-  
+  <!-- CONTACT SECTION -->
+<section id="contact">
+  <h1>Contact Me</h1>
+  <div class="contact-container">
+    <p>I'm always open to collaborating on exciting projects or discussing new opportunities. Feel free to reach out!</p>
+
+    <div class="contact-links">
+      <a href="mailto:adarsh0489@gmail.com">📧 gmail</a>
+      <a href="https://www.linkedin.com/in/adarsh-kumar-rawat-261643390/" target="_blank">💼 LinkedIn</a>
+      <a href="https://github.com/Adarsh-kumar-rawat" target="_blank">🐙 GitHub</a>
+    </div>
+
+    <a href="Adarsh.pdf" download class="cv-button">📄 Download CV</a>
+  </div>
+</section>
+
 </body>
 </html>
 
