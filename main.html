@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            padding: 4rem 3rem;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #d9dfde;
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h1 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-text .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about-text h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="about">
+        <div class="container">
+            <div class="about-content">
+                <img src="pfp.png" class="profile-image">
+                <div class="about-text">
+                    <h1>Hey, I'm Adarsh Kumar Rawat</h1>
+                    <p class="subtitle">| AI Passionate | Creative Problem Solver | Software Developer |</p>
+                    <p>
+                        I'm passionate about creating innovative solutions and building amazing digital experiences. 
+                        With expertise in modern web technologies and a keen eye for design, I transform ideas into 
+                        reality through clean, efficient code.
+                    </p>
+                    <p>
+                        Whether it's building responsive web applications, developing robust backend systems, or 
+                        creating intuitive user interfaces, I approach every project with dedication and creativity. 
+                        Let's collaborate and bring your vision to life!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
